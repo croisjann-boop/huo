@@ -101,12 +101,12 @@ export function createSkuModels(sourceRows, salesRows, cycle, rules = {}, target
     const yellowMin = override?.yellowMin ?? DEFAULT_SKU_THRESHOLDS.yellowMin;
     const actual = actualRows.reduce((sum, row) => sum + (Number.isFinite(row.revenue) ? row.revenue : 0), 0);
     const assessment = evaluateSkuWarning({ actual, target, cycle, asOf, greenMin, yellowMin, dataComplete: dates.size === time.elapsedDays && actualRows.every(row => validSkuDate(row.date) && Number.isFinite(row.revenue)) });
-    return { id, name: first.sku, shop: first.shop, asin: first.asin, product: first.category3, raw, sales: aggregate(sales.get(id) ?? []), cycle, asOf, ruleKey, customRule: Boolean(override), defaultTarget, greenMin, yellowMin, ...assessment };
+    return { id, name: first.sku, displaySku:(first.sourceMskus??[]).join(' / ')||first.sku, shop: first.shop, asin: first.asin, product: first.businessParent ?? first.category3, raw, sales: aggregate(sales.get(id) ?? []), cycle, asOf, ruleKey, customRule: Boolean(override), defaultTarget, greenMin, yellowMin, ...assessment };
   });
 }
 export function searchSkuModels(models, query = '') {
   const value = query.trim().toLowerCase();
-  return models.filter(item => `${item.name} ${item.asin} ${item.product} ${item.shop}`.toLowerCase().includes(value));
+  return models.filter(item => `${item.name} ${item.displaySku??''} ${item.asin} ${item.product} ${item.shop}`.toLowerCase().includes(value));
 }
 export function summarizeSkuWarnings(models) {
   return models.reduce((summary, item) => { summary[item.light] += 1; summary.all += 1; return summary; }, {all:0,red:0,yellow:0,green:0,unknown:0});
