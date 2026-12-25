@@ -33,3 +33,29 @@ main{margin-left:226px;padding:30px 34px;max-width:2000px}.top{display:flex;just
 
 
 .custom-date-form{display:flex;align-items:end;gap:12px;flex-wrap:wrap;width:100%;padding-top:12px;border-top:1px solid #e7edf4}.custom-date-form[hidden]{display:none}.custom-date-form label{flex:0 1 190px}.custom-date-form input{font-size:13px;width:100%}.custom-date-form button{font-size:12px}.custom-date-form [role=alert]{font-size:12px;color:#bd5348}
+
+.visitor-target-input{width:105px;min-height:30px;padding:5px 8px;text-align:right;font-size:12px;border:1px solid #dce6ef;border-radius:5px;background:#fff}
+
+.sku-table{min-width:2050px}
+
+.analysis-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.analysis-kpis>div,.analysis-kpis>button{background:#f6f8fb;border:1px solid #e5ebf2;border-radius:9px;padding:18px;text-align:left}.analysis-kpis small{display:block;color:#718198;font-size:11px}.analysis-kpis strong{display:block;font-size:30px;margin-top:9px}.analysis-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.analysis-bars{display:flex;flex-direction:column;gap:9px;margin-top:22px}.analysis-bars button{display:flex;align-items:center;gap:14px;border:0;background:transparent;padding:9px 4px;width:100%;text-align:left}.analysis-bars button:hover{background:#f1f5fa}.analysis-bars button>span{width:90px;flex-shrink:0;font-size:12px}.analysis-bars button>span small{display:block;font-size:9px;color:#8799ab;margin-top:4px}.analysis-bars i{flex:1;height:15px;background:#f0f3f7;border-radius:4px;overflow:hidden}.analysis-bars i b{display:block;height:100%;background:#db8b54;border-radius:4px}.analysis-bars strong{min-width:35px;text-align:right;font-size:12px}.analysis-rank{max-height:410px;overflow:auto}.analysis-rank i b{background:#527d9f}.analysis-config{margin-top:20px}.analysis-config summary{font-size:13px;font-weight:600;cursor:pointer}.analysis-config h2{display:none}.diagnosis small{font-weight:400;font-size:11px;color:#8192a5}@media(max-width:700px){.analysis-kpis{grid-template-columns:repeat(2,1fr)}.analysis-chart-grid{grid-template-columns:1fr}}
+
+.category-picker{position:relative;font-size:12px}.category-picker summary{padding:11px;border:1px solid #d4dfeb;border-radius:6px;cursor:pointer;background:white}.category-picker-box{position:absolute;top:100%;left:0;z-index:30;width:300px;max-width:80vw;padding:12px;background:white;border:1px solid #d4dfeb;border-radius:8px;box-shadow:0 8px 25px #1233}.category-picker-box>input{width:100%;font-size:12px}.category-picker-box>button{font-size:11px;margin:8px 0}.category-picker-list{max-height:250px;overflow:auto}.filters .category-picker-list label{display:flex;flex-direction:row;align-items:center;gap:8px;padding:7px;min-width:0}.category-picker-list label[hidden]{display:none}.category-picker-list input{width:15px;height:15px;flex-shrink:0}
+
+/* Keep SKU column headings visible within the scrolling detail table. */
+.sku-table-wrap{max-height:70vh;overflow:auto;isolation:isolate;scroll-padding-top:46px}
+.sku-table thead th{position:sticky;top:0;z-index:3;background:#f7f9fc;box-shadow:0 1px 0 #dfe7f0}
+.sku-table thead th:first-child{position:sticky;top:0;left:0;z-index:4;background:#f7f9fc}
+
+.sku-parent-row>td,.sku-parent-row>th{background:#edf3f9!important;font-weight:600}.parent-toggle{border:0;background:transparent;padding:0;font-size:12px;color:#254f73;text-align:left}.sku-child-row>th:first-child{padding-left:28px}.sku-child-row>td{background:#fff}.sku-parent-row small{font-weight:400}
+
+.parent-light-counts{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;max-width:230px}.parent-light-counts button{min-height:24px;padding:3px 5px;font-size:9px}.sku-parent-row>th:first-child{min-width:240px;max-width:270px}
+
+
+
+
+.child-filters{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0}.child-filters label{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#60748b}.child-filters select,.child-filters input{font-size:12px;min-width:240px}
+
+.ad-supervision-table{max-height:65vh;overflow:auto}.ad-supervision-table thead th{position:sticky;top:0;z-index:2}.ad-supervision-table td{white-space:normal;min-width:140px;max-width:300px;text-align:left;overflow-wrap:anywhere}.ad-supervision-table td small{display:block;font-size:10px;color:#8294a8;margin-top:5px;line-height:1.6}
+
+.category-picker summary{white-space:normal;overflow-wrap:anywhere;line-height:1.6;min-height:40px}.filters label:has(.category-picker){min-width:160px}
