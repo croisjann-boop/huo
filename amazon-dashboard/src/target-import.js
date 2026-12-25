@@ -18,7 +18,7 @@ export function parseTargetCsv(text) {
 export function validateTargetCsv(text, catalog, existing=[]) {
   const matrix=parseTargetCsv(text),header=matrix.shift()??[];
   const fields=['店铺','SKU','周期开始','周期结束','目标金额'];
-  const indexes=fields.map(f=>header.indexOf(f));
+  const indexes=fields.map(f=>header.indexOf(f==='目标金额'&&header.includes('销售额目标')?'销售额目标':f));
   if(indexes.some(i=>i<0))throw Error('缺少列：请使用模板中的店铺、SKU、周期开始、周期结束、目标金额');
   if(!matrix.length)throw Error('CSV 没有目标数据');
   if(matrix.length>10000)throw Error('每次最多导入 10000 行');
@@ -26,6 +26,10 @@ export function validateTargetCsv(text, catalog, existing=[]) {
   matrix.forEach((row,i)=>{
     const [shop,sku,start,end,amount]=indexes.map(j=>row[j]??'');
     const record={shop,sku,start,end,target:Number(amount)};
+    for(const [label,field] of [['销量目标','unitsTarget'],['访客目标','visitsTarget']]){
+      const index=header.indexOf(label),raw=index<0?'':row[index]??'';
+      if(raw!==''){if(!/^\d+$/.test(raw)||!Number.isSafeInteger(Number(raw)))errors.push(`第 ${i+2} 行：${label}须为非负整数`);else record[field]=Number(raw);}
+    }
     if(row.length!==header.length)errors.push(`第 ${i+2} 行：列数不一致`);
     else if(!catalog.some(x=>x.shop===shop&&x.sku===sku))errors.push(`第 ${i+2} 行：店铺与 SKU 不匹配（${shop} / ${sku}）`);
     else if(!validSkuCycle(record))errors.push(`第 ${i+2} 行：日期须为 YYYY-MM-DD，结束日期不得早于开始日期`);
