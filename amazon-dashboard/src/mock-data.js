@@ -1,5 +1,5 @@
 // 固定演示截止日，确保所有人打开项目时得到相同数据。
-export const DATA_END = '2026-11-10';
+export const DATA_END = '2026-11-30';
 export const STORES = [
   { country: '美国', name: '北美旗舰店' },
   { country: '德国', name: '欧洲生活馆' },
@@ -59,4 +59,21 @@ export function createMockTargetPlan() {
     }
   }
   return result;
+}
+
+// 副本专用：默认规则下不触发异常的对照 SKU（完整 30 天记录）。
+export function createHealthyMockRows(){
+  const result=[];
+  for(let offset=0;offset<30;offset++)for(let i=0;i<3;i++){
+    const revenue=600+i*100;
+    result.push({date:dateBefore(DATA_END,offset),country:STORES[i].country,shop:STORES[i].name,
+      category1:'露台座位',category2:'餐椅',category3:'莫瑞亚餐椅',sku:`DEMO-OK-00${i+1}`,asin:`B0HEALTH0${i+1}`,
+      revenue,units:10+i,adSpend:8,clicks:20,impressions:2000,adRevenue:200,adOrders:2,
+      desktopVisits:20,mobileVisits:60,refunds:0,target:revenue*0.9});
+  }
+  return result;
+}
+export function createHealthyTargetPlan(){
+  const dates=[...new Set(createMockTargetPlan().map(r=>r.date))];
+  return dates.flatMap(date=>STORES.map((store,i)=>({date,shop:store.name,sku:`DEMO-OK-00${i+1}`,target:(600+i*100)*0.9})));
 }
